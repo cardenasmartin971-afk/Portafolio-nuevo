@@ -497,148 +497,51 @@ body {
         font-size: 1.1rem;
     }
 }
-/* --- DISEÑO DEL ANUNCIO (MODAL) --- */
 .modal-overlay {
-    position: fixed;
+    position: fixed !important;
     top: 0;
     left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.9); /* Fondo oscuro transparente */
-    display: flex;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.95);
+    display: flex !important;
     justify-content: center;
     align-items: center;
-    z-index: 10000; /* Siempre al frente de todo */
-}
-
-.modal-content {
-    background: #111;
-    padding: 40px;
-    border-radius: 20px;
-    text-align: center;
-    max-width: 450px;
-    width: 85%;
-    border: 2px solid #00d4ff;
-    box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
-}
-
-.modal-icon {
-    font-size: 4rem;
-    margin-bottom: 20px;
-}
-
-.modal-content h2 {
-    color: #fff;
-    margin-bottom: 15px;
-}
-
-.btn-modal {
-    background: #00d4ff;
-    color: #000;
-    border: none;
-    padding: 15px 40px;
-    border-radius: 50px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.btn-modal:hover {
-    background: #fff;
-    transform: scale(1.05);
-}
-/* --- DISEÑO DEL ANUNCIO (MODAL) --- */
-.modal-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.95); /* Fondo oscuro */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 99999; /* Siempre al frente de todo */
+    z-index: 999999; /* Esto garantiza que tape la navbar en PC */
 }
 
 .modal-content {
     background: #111827;
     padding: 40px;
-    border-radius: 20px;
+    border-radius: 24px;
     text-align: center;
     max-width: 450px;
-    width: 85%;
+    width: 90%;
     border: 2px solid #00e5ff;
-    box-shadow: 0 0 30px rgba(0, 229, 255, 0.3);
+    box-shadow: 0 0 40px rgba(0, 229, 255, 0.4);
 }
 
 .modal-icon {
-    font-size: 4rem;
-    margin-bottom: 20px;
-}
-
-.modal-content h2 {
-    color: #fff;
-    margin-bottom: 15px;
+    font-size: 5rem;
+    margin-bottom: 10px;
+    display: block;
 }
 
 .btn-modal {
     background: #00e5ff;
     color: #0a0e17;
     border: none;
-    padding: 15px 40px;
+    padding: 15px 45px;
     border-radius: 50px;
     font-weight: bold;
+    font-size: 1.1rem;
     cursor: pointer;
     margin-top: 20px;
-    transition: 0.3s;
+    transition: 0.3s ease;
 }
 
 .btn-modal:hover {
-    background: #fff;
-    transform: scale(1.05);
-}
-/* --- ESTO DEBE IR AL FINAL DE TODO --- */
-.modal-overlay {
-    position: fixed; /* Esto lo hace flotar sobre toda la pantalla */
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.95); /* Fondo oscuro */
-    display: flex; /* Activa el centrado */
-    justify-content: center; /* Centra horizontal */
-    align-items: center; /* Centra vertical */
-    z-index: 99999; /* Lo pone por encima de la navbar y todo lo demás */
-}
-
-.modal-content {
-    background: #111827;
-    padding: 40px;
-    border-radius: 20px;
-    text-align: center;
-    max-width: 450px;
-    width: 85%;
-    border: 2px solid #00e5ff;
-    box-shadow: 0 0 30px rgba(0, 229, 255, 0.3);
-}
-
-.modal-icon { font-size: 4rem; margin-bottom: 20px; }
-
-.btn-modal {
-    background: #00e5ff;
-    color: #0a0e17;
-    border: none;
-    padding: 15px 40px;
-    border-radius: 50px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 20px;
-    transition: 0.3s;
-}
-
-.btn-modal:hover {
-    background: #fff;
+    background: #ffffff;
     transform: scale(1.05);
 }
 }

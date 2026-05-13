@@ -1,29 +1,25 @@
+/* ==========================================
+   1. CONTROL DE VISTAS (DASHBOARD / PORTAFOLIO)
+   ========================================== */
 function showSection(section) {
-  const portfolio = document.getElementById("portfolio-view");
-  const dashboard = document.getElementById("dashboard-view");
-  const navbar = document.querySelector(".navbar");
+    const portfolio = document.getElementById("portfolio-view");
+    const dashboard = document.getElementById("dashboard-view");
+    const navbar = document.querySelector(".navbar");
 
-  if (section === "dashboard") {
-    portfolio.style.display = "none";
-    dashboard.style.display = "block";
-    navbar.style.display = "none"; // Ocultamos la nav del portafolio para ver el dashboard completo
-  } else {
-    portfolio.style.display = "block";
-    dashboard.style.display = "none";
-    navbar.style.display = "flex";
-  }
+    if (section === "dashboard") {
+        if(portfolio) portfolio.style.display = "none";
+        if(dashboard) dashboard.style.display = "block";
+        if(navbar) navbar.style.display = "none";
+    } else {
+        if(portfolio) portfolio.style.display = "block";
+        if(dashboard) dashboard.style.display = "none";
+        if(navbar) navbar.style.display = "flex";
+    }
 }
 
-// Smooth scroll para los enlaces internos
-document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-  anchor.addEventListener("click", function (e) {
-    e.preventDefault();
-    document.querySelector(this.getAttribute("href")).scrollIntoView({
-      behavior: "smooth",
-    });
-  });
-});
-
+/* ==========================================
+   2. MENÚ MÓVIL (HAMBURGUESA)
+   ========================================== */
 const menuToggle = document.getElementById('mobile-menu');
 const navLinks = document.querySelector('.nav-links');
 
@@ -33,34 +29,30 @@ if (menuToggle && navLinks) {
     });
 }
 
+// Cerrar el menú al hacer clic en un enlace
 document.querySelectorAll('.nav-links a').forEach(link => {
     link.addEventListener('click', () => {
-        navLinks.classList.remove('active');
+        if(navLinks) navLinks.classList.remove('active');
     });
 });
 
-// Lógica para cerrar el anuncio de bienvenida
-const modal = document.getElementById('welcome-modal');
-const btnCerrar = document.getElementById('close-modal');
-
-if (modal && btnCerrar) {
-    btnCerrar.addEventListener('click', () => {
-        modal.style.display = 'none';
-        // Esto permite que el usuario pueda usar el scroll de la página otra vez
-        document.body.style.overflow = 'auto'; 
-    });
-}
-
-// Espera a que cargue el documento
+/* ==========================================
+   3. ANUNCIO DE BIENVENIDA (MODAL)
+   ========================================== */
 document.addEventListener('DOMContentLoaded', () => {
     const modal = document.getElementById('welcome-modal');
     const btnCerrar = document.getElementById('close-modal');
 
+    // Bloquear scroll al iniciar
+    if (modal) {
+        document.body.style.overflow = 'hidden';
+    }
+
+    // Lógica para cerrar el modal
     if (modal && btnCerrar) {
-        btnCerrar.addEventListener('click', () => {
+        btnCerrar.onclick = function() {
             modal.style.display = 'none';
-            // Opcional: devuelve el scroll al cerrar
-            document.body.style.overflow = 'auto';
-        });
+            document.body.style.overflow = 'auto'; // Devolver scroll
+        };
     }
 });
